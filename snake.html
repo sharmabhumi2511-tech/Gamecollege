@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h2> snake </h2>
+  <canvas id="game" width="400" height="400" ></canvas>
+  <h3 id="score"> Score:0</h3>
+  <script>
+//get canva and context
+const canvas=documnet.getElementById("game");
+const ctx=canvas.getContext("2d");
+
+const box=20;
+let score=0;
+let snake=[];
+snake[0]={x:9*box,y:10*box};
+
+//food position
+let food={ x:Math.floor(Math.random()*19+1)*box,
+           y:Math.floor(Math.random()*19+1)*box
+         };
+
+ document.addEventListener("keydown",changeDirection);
+ let direction;
+
+ function changeDirection(event){
+  let key=event.keyCode;
+  if (key==37 && direction!="Right") direction="Left";
+  else if (key==38 && direction!="Down") direction="Up";
+  else if (key==39 && direction!="Left") direction="Right";
+  else if (key==40 && direction!="Up") direction="Down";
+
+ }
+function draw(){
+  ctx.fillstyle="green";
+  ctx.fillRect(0,0,400,400);// h,w,x,y
+}
+for (let i=0;i<snake.length;i++){
+  ctx.fillstyle=i==0?"lime":"lightgreen";
+}
+
+
+
+
+  </script>
+
+
+
+
+
+</body>
+</html>
+
+
